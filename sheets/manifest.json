@@ -1,0 +1,44 @@
+{
+  "annual-month": {
+    "light": "/sheets/annual-month-light.webp",
+    "dark": "/sheets/annual-month-dark.webp",
+    "width": 1800,
+    "height": 2433,
+    "alt": "June 2027 budget with €1,600 in extra pay, €2,479 left to spend and planned versus actual amounts by category."
+  },
+  "annual-year": {
+    "light": "/sheets/annual-year-light.webp",
+    "dark": "/sheets/annual-year-dark.webp",
+    "width": 1614,
+    "height": 894,
+    "alt": "2027 totals and monthly bars for income, spending and savings. Income rises to €5,050 in June and November."
+  },
+  "annual-bills": {
+    "light": "/sheets/annual-bills-light.webp",
+    "dark": "/sheets/annual-bills-dark.webp",
+    "width": 1320,
+    "height": 361,
+    "alt": "Nine monthly bills with due days, amounts and payment methods. All except the music app are ticked for June."
+  },
+  "debt": {
+    "light": "/sheets/debt-light.webp",
+    "dark": "/sheets/debt-dark.webp",
+    "width": 1800,
+    "height": 699,
+    "alt": "Snowball and avalanche payoff dates and interest for four debts totalling $10,100, with a $440 monthly payment."
+  },
+  "savings": {
+    "light": "/sheets/savings-light.webp",
+    "dark": "/sheets/savings-dark.webp",
+    "width": 1800,
+    "height": 671,
+    "alt": "Six savings goals with due dates and progress bars. The April 2027 plan sets aside $500, including $120 for a summer trip."
+  },
+  "starter": {
+    "light": "/sheets/starter-light.webp",
+    "dark": "/sheets/starter-dark.webp",
+    "width": 1800,
+    "height": 2205,
+    "alt": "January 2027 budget comparing the 50/30/20 targets for needs, wants and savings with actual amounts on €3,450 income."
+  }
+}
