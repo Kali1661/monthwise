@@ -12,11 +12,12 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
 </head>
 <body>
   <header>
     <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c1b22"/><rect x="12" y="38" width="10" height="14" rx="2" fill="#7fb3d5"/><rect x="27" y="28" width="10" height="24" rx="2" fill="#e59ab3"/><rect x="42" y="18" width="10" height="34" rx="2" fill="#b48ef0"/></svg>Monthwise</a>
-    <nav><a href="./">Home</a><a href="https://payhip.com/Monthwise">Shop</a><a href="privacy.html">Privacy</a></nav>
+    <nav><a href="./">Home</a><a class="shopnow" href="#shop">Shop</a></nav>
   </header>
 
   <main>
@@ -41,6 +42,7 @@
           <a class="btn" href="downloads/monthwise-50-30-20-starter-CHF.zip" download>CHF Franc <small>.zip</small></a>
         </div>
         <p class="small">Paid in US dollars? <a href="free-paycheck-budget-spreadsheet.html">Get the US paycheck version</a>.</p>
+        <div class="after" id="after" role="status" hidden></div>
       </div>
 
       <div class="preview">
@@ -51,6 +53,22 @@
         <div class="shot dark"><img src="img/starter-dark.jpg" width="1100" height="1366" loading="lazy"
           alt="The same budget dashboard in dark mode."></div>
       </div>
+    </section>
+
+    <section id="shop">
+      <h2>Need more than one month?</h2>
+      <ul class="shelf">
+        <li><a class="cover" href="https://payhip.com/b/QTSZP"><img src="img/shop-annual.jpg" width="800" height="1000" loading="lazy" alt="Annual budget cover with the June page: income, spending, savings and bills."></a>
+          <h3>Annual Budget</h3><p>All 12 months, 30 categories and a checklist for monthly bills. Has a line for a 13th salary.</p>
+          <a class="buy" href="https://payhip.com/b/QTSZP" aria-label="Buy Annual Budget for €9.90">Buy for €9.90</a></li>
+        <li><a class="cover" href="https://payhip.com/b/8y0iE"><img src="img/shop-debt.jpg" width="800" height="1000" loading="lazy" alt="Debt payoff cover comparing the snowball and avalanche methods for four example debts."></a>
+          <h3>Debt Payoff</h3><p>Snowball or avalanche? Compare the payoff month and interest for up to 10 debts.</p>
+          <a class="buy" href="https://payhip.com/b/8y0iE" aria-label="Buy Debt Payoff for €4.90">Buy for €4.90</a></li>
+        <li><a class="cover" href="https://payhip.com/b/3Py1h"><img src="img/shop-sinking.jpg" width="800" height="1000" loading="lazy" alt="Sinking funds cover with six example goals and the amount to set aside each month."></a>
+          <h3>Sinking Funds</h3><p>Up to 15 goals with a due date. See what to set aside for each one this month.</p>
+          <a class="buy" href="https://payhip.com/b/3Py1h" aria-label="Buy Sinking Funds for €3.90">Buy for €3.90</a></li>
+      </ul>
+      <p class="shelf-note">You pay once and download the files right after. Each one includes euro, pound and dollar versions in light and dark. Payhip adds tax where it applies.</p>
     </section>
 
     <h2>What's on the page</h2>
@@ -72,13 +90,6 @@
     </ol>
     <p class="small">Google Sheets: upload the .xlsx to Google Drive, open it, then File → Save as Google Sheets.</p>
 
-    <h2>Need more than one month?</h2>
-    <div class="grid">
-      <div class="card sage"><h3>Annual Budget Dashboard</h3><p>Twelve months side by side, a monthly bills checklist and 30 categories, in euros, pounds and dollars. <a href="https://payhip.com/b/QTSZP">See what's inside</a></p></div>
-      <div class="card sand"><h3>Sinking Funds</h3><p>Up to 15 savings goals with due dates, and what to set aside each month. <a href="https://payhip.com/b/3Py1h">See what's inside</a></p></div>
-      <div class="card rose"><h3>Debt Payoff</h3><p>Compare snowball and avalanche for up to 10 debts, with a payment schedule. <a href="https://payhip.com/b/8y0iE">See what's inside</a></p></div>
-    </div>
-
     <h2>Questions</h2>
     <details><summary>Is it really free?</summary><p>Yes. No sign-up, no trial. We also sell a 12-month version; the free one stays free.</p></details>
     <details><summary>Which apps does it work in?</summary><p>Microsoft Excel (Windows and Mac) and Google Sheets. It uses no macros and no add-ons. Apple Numbers hasn't been tested.</p></details>
@@ -89,5 +100,14 @@
   <footer>
     <p>© 2026 Monthwise · A budgeting and organisation tool for personal use, not financial advice. Please don't resell or re-share the files. · <a href="privacy.html">Privacy policy</a></p>
   </footer>
+  <script>
+    document.querySelectorAll('a[download]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var box = document.getElementById('after');
+        box.innerHTML = '<p><strong>Your free budget is downloading.</strong> It covers one month. The Annual Budget covers all 12, with a checklist for your monthly bills.</p><a class="buy" href="https://payhip.com/b/QTSZP">Annual Budget, €9.90</a>';
+        box.hidden = /CHF/.test(a.href); // the paid files have no franc version
+      });
+    });
+  </script>
 </body>
 </html>
