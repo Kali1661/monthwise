@@ -4,45 +4,138 @@
   <meta name="p:domain_verify" content="bba4904443984e43db0dd2ab7ae10d45"/>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monthwise · Budget spreadsheets built for how Europeans get paid</title>
-  <meta name="description" content="Excel and Google Sheets budget templates for monthly salaries, 13th-month pay, EUR / GBP / CHF and DD/MM dates. Light and dark mode, no bank logins.">
+  <title>Monthwise: budget spreadsheets for Excel, with a free one to start</title>
+  <meta name="description" content="Type in your pay, choose your split and download the free budget spreadsheet in euros, pounds, dollars or francs. No sign-up, no bank login.">
+  <link rel="canonical" href="https://monthwise.eu/">
+  <meta property="og:title" content="Monthwise budget spreadsheets">
+  <meta property="og:description" content="Try the budget split, then download the free spreadsheet. Euros, pounds, dollars and francs.">
+  <meta property="og:image" content="https://monthwise.eu/img/og-starter.jpg">
+  <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
     <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c1b22"/><rect x="12" y="38" width="10" height="14" rx="2" fill="#7fb3d5"/><rect x="27" y="28" width="10" height="24" rx="2" fill="#e59ab3"/><rect x="42" y="18" width="10" height="34" rx="2" fill="#b48ef0"/></svg>Monthwise</a>
-    <nav><a href="free-budget-spreadsheet.html">Free spreadsheet</a><a href="privacy.html">Privacy</a></nav>
+    <nav aria-label="Main"><a href="#pick">Spreadsheets</a><a href="#questions">Questions</a></nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <span class="pill">Excel &amp; Google Sheets · light &amp; dark mode</span>
-      <h1>Budget spreadsheets built for how Europeans get paid.</h1>
-      <p class="lead">Most budget templates assume American paychecks: every two weeks, in dollars, with MM/DD dates.
-        Monthwise templates start from a monthly salary, the 13th or 14th month, € / £ / CHF and European dates.</p>
-      <div class="split" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="legend">50% needs · 30% wants · 20% savings (or your own split)</p>
+  <main id="main">
+    <section class="intro">
+      <h1>Type in your pay and see your month take shape.</h1>
+      <p>This is how our free budget spreadsheet starts. Try it here, then download the file and fill in the rest.</p>
     </section>
 
-    <h2>What makes them different</h2>
-    <div class="grid">
-      <div class="card"><h3>Monthly salary first</h3><p>Plan by month, with room for a 13th or 14th month salary, bonuses and raises in the months they actually arrive.</p></div>
-      <div class="card"><h3>€ · £ · CHF</h3><p>Separate versions for each currency, with dates as DD/MM/YYYY and A4 printing.</p></div>
-      <div class="card"><h3>Hard to break</h3><p>Formulas are locked and input cells are clearly marked, so typing in the wrong place can't wreck the sheet.</p></div>
-      <div class="card"><h3>Private</h3><p>A file on your computer or in your own Google Drive. No app, no subscription, no bank logins.</p></div>
-    </div>
+    <section class="sheet" aria-label="Try the budget split">
+      <div class="sheet-top">
+        <div class="pay">
+          <label for="pay">Take-home pay this month</label>
+          <div class="pay-field"><span id="sym" aria-hidden="true">€</span><input id="pay" type="text" inputmode="decimal" autocomplete="off" maxlength="9" value="3,450"></div>
+        </div>
+        <fieldset class="money">
+          <legend>Currency</legend>
+          <label><input type="radio" name="cur" value="EUR" checked><span>Euro</span></label>
+          <label><input type="radio" name="cur" value="GBP"><span>Pound</span></label>
+          <label><input type="radio" name="cur" value="USD"><span>Dollar</span></label>
+          <label><input type="radio" name="cur" value="CHF"><span>Franc</span></label>
+        </fieldset>
+      </div>
 
-    <div class="cta">
-      <strong>Free: the 50/30/20 Monthly Budget Spreadsheet.</strong>
-      <p>A one-page budget in light and dark mode, in € / £ / CHF. No sign-up.</p>
-      <p style="margin-top:.9rem"><a class="btn" href="free-budget-spreadsheet.html">Get it free</a></p>
-      <p>Paid in US dollars? <a href="free-paycheck-budget-spreadsheet.html">Get the US paycheck version</a>.</p>
-    </div>
+      <div class="split">
+        <div class="bar" aria-hidden="true"><i class="needs" id="b1"></i><i class="wants" id="b2"></i><i class="savings" id="b3"></i></div>
+        <input id="r1" type="range" min="0" max="100" value="50" aria-label="Needs share">
+        <input id="r2" type="range" min="0" max="100" value="80" aria-label="Where wants end and savings begin">
+      </div>
+      <p class="hint">Drag the two handles to change the split. <button type="button" id="reset">Back to 50/30/20</button></p>
+
+      <div class="cols" aria-live="polite">
+        <div class="col needs"><h2>Needs <b id="p1">50%</b></h2><strong id="a1">€1,725</strong><p>Rent, groceries, bills, getting to work</p></div>
+        <div class="col wants"><h2>Wants <b id="p2">30%</b></h2><strong id="a2">€1,035</strong><p>Eating out, hobbies, trips</p></div>
+        <div class="col savings"><h2>Savings <b id="p3">20%</b></h2><strong id="a3">€690</strong><p>Emergency fund, goals, extra debt payments</p></div>
+      </div>
+
+      <div class="get">
+        <a class="btn" id="dl" href="downloads/monthwise-50-30-20-starter-EUR.zip" download>Download the free euro budget</a>
+        <p id="dlnote">For Excel and Google Sheets. Light and dark versions with a filled-in example. No email needed.</p>
+      </div>
+    </section>
+    <p class="private">What you type stays on this page. We don't save or send it.</p>
+
+    <section class="pick" id="pick">
+      <h2>What do you want to sort out?</h2>
+      <div class="tabs" role="tablist" aria-label="Choose a spreadsheet">
+        <button role="tab" id="t-month" aria-controls="v-month" aria-selected="true">This month</button>
+        <button role="tab" id="t-year" aria-controls="v-year" aria-selected="false" tabindex="-1">The whole year</button>
+        <button role="tab" id="t-goal" aria-controls="v-goal" aria-selected="false" tabindex="-1">Saving for something</button>
+        <button role="tab" id="t-debt" aria-controls="v-debt" aria-selected="false" tabindex="-1">Paying off debt</button>
+      </div>
+
+      <article class="view" role="tabpanel" id="v-month" aria-labelledby="t-month">
+        <div class="view-text">
+          <h3>50/30/20 Monthly Budget</h3>
+          <p class="price">Free</p>
+          <p>One page for one month. Log what you spend and the page shows what's left, where it went and what ran over.</p>
+          <ul><li>Room for 200 expenses</li><li>Your own percentages and category names</li><li>Euros, pounds, dollars or francs</li></ul>
+          <a class="btn" id="freepage" href="free-budget-spreadsheet.html">See the free budget</a>
+        </div>
+        <figure>
+          <img id="shot" src="img/starter-light.jpg" width="1100" height="1433" alt="The monthly budget page with income, spending, a ring chart and a category table with progress bars.">
+          <figcaption><button type="button" id="theme" aria-pressed="false">Show it in dark mode</button></figcaption>
+        </figure>
+      </article>
+
+      <article class="view" role="tabpanel" id="v-year" aria-labelledby="t-year" hidden>
+        <div class="view-text">
+          <h3>Annual Budget Dashboard</h3>
+          <p class="price">€9.90 <small>plus tax where it applies</small></p>
+          <p>Every month side by side, so a 13th salary, a holiday or an expensive December shows up before it arrives.</p>
+          <ul><li>12 months from any start month</li><li>Tick off up to 20 monthly bills</li><li>30 categories and 2,000 expenses</li><li>Euro and pound versions</li></ul>
+          <a class="btn" href="https://payhip.com/b/QTSZP">Buy on Payhip</a>
+        </div>
+        <figure><img src="img/annual-year.jpg" width="1400" height="752" loading="lazy" alt="The Year page: income, spending and savings for each month in a chart and a table."></figure>
+      </article>
+
+      <article class="view" role="tabpanel" id="v-goal" aria-labelledby="t-goal" hidden>
+        <div class="view-text">
+          <h3>Sinking Funds</h3>
+          <p class="price">€9.90 <small>plus tax where it applies</small></p>
+          <p>Enter what something costs and when it's due. You get the amount to set aside this month, for every goal at once.</p>
+          <ul><li>Up to 15 goals with progress bars</li><li>A plan for the next 12 months</li><li>Dollar, pound and euro versions included</li><li>For Excel</li></ul>
+          <a class="btn" href="https://payhip.com/b/3Py1h">Buy on Payhip</a>
+        </div>
+        <figure><img src="img/sinking-funds.jpg" width="1400" height="884" loading="lazy" alt="Six savings goals with target, due date, amount saved and the amount to set aside each month."></figure>
+      </article>
+
+      <article class="view" role="tabpanel" id="v-debt" aria-labelledby="t-debt" hidden>
+        <div class="view-text">
+          <h3>Debt Payoff</h3>
+          <p class="price">€6.90 <small>plus tax where it applies</small></p>
+          <p>Compare paying the smallest debt first with paying the highest rate first, using the same monthly budget.</p>
+          <ul><li>Up to 10 debts</li><li>Estimated payoff month and interest for both ways</li><li>A month-by-month payment schedule</li><li>Dollar, pound and euro versions included</li><li>For Excel</li></ul>
+          <a class="btn" href="https://payhip.com/b/8y0iE">Buy on Payhip</a>
+        </div>
+        <figure><img src="img/debt-payoff.jpg" width="1400" height="791" loading="lazy" alt="Four example debts compared with the snowball and avalanche methods: payoff month, total interest and months."></figure>
+      </article>
+    </section>
+
+    <section class="plain">
+      <h2>It's a file, not another app</h2>
+      <p>You download a spreadsheet and keep it. There's no subscription, no account and no bank login. In Excel the formulas are locked and the cells you fill in are tinted, so it's hard to break by accident.</p>
+    </section>
+
+    <section class="faq" id="questions">
+      <h2>Questions</h2>
+      <details><summary>Is the free budget really free?</summary><p>Yes. No sign-up and no trial. It covers one month at a time, and you can reuse it every month.</p></details>
+      <details><summary>Do I need Excel?</summary><p>The free euro, pound and franc budgets also work in Google Sheets. The dollar budget, Sinking Funds and Debt Payoff are made for Excel.</p></details>
+      <details><summary>How do I get a paid spreadsheet?</summary><p>You pay on Payhip and download the file right after. Payhip adds sales tax or VAT where it applies.</p></details>
+      <details><summary>What if something doesn't work?</summary><p>Email <a href="mailto:hello@monthwise.eu">hello@monthwise.eu</a> with the name of the file and we'll help.</p></details>
+    </section>
   </main>
 
   <footer>
-    <p>© 2026 Monthwise · Budgeting and organisation templates for personal use, not financial advice. · <a href="privacy.html">Privacy policy</a></p>
+    <p>© 2026 Monthwise. Budgeting and organisation tools for personal use, not financial advice. <a href="privacy.html">Privacy policy</a></p>
   </footer>
+  <script src="home.js"></script>
 </body>
 </html>
